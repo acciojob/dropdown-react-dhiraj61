@@ -164,7 +164,7 @@ function App() {
 			</div>
 			
 			<div>
-				<div id="state-name"><b>{states[selectedState].name}</div>
+				<div id="state-name">{states[selectedState].name}</div>
 				<div id="state-description">{states[selectedState].description}</div>
 			</div>
 			<div>
