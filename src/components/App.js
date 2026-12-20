@@ -143,20 +143,35 @@ function App() {
 	const [selectedCity, setSelectedCity] = useState(0);
 	const [selectLandmark, setSelectLandmark] = useState(0);
 
+	const handleState = (value) => {
+		setSelectedState(Number(value));
+		setSelectedCity(0);
+		setSelectLandmark(0);
+	}
+
+	const handleCity = (value) => {
+		setSelectedCity(Number(value));
+		setSelectLandmark(0);
+	}
+
+	const handleLandMark = (value) => {
+		setSelectLandmark(Number(value));
+	}
+
 	return (
 		<div id="main">
 			<div>
-				<select id="state" onChange={(e) => setSelectedState(e.target.value)} defaultValue={states[0].name}>
+				<select id="state" onChange={(e) => handleState(e.target.value)} value={selectedState}>
 					{states.map((state, index) => (
 						<option key={index} value={index}>{state.name}</option>
 					))}
 				</select>
-				<select id="city" onChange={e => setSelectedCity(e.target.value)} defaultValue={states[selectedState].city[0].name}>
+				<select id="city" onChange={(e) => handleCity(e.target.value)} value={selectedCity}>
 					{states[selectedState].city.map((city, index) => (
 						<option key={index} value={index}>{city.name}</option>
 					))}
 				</select>
-				<select id="landmark" onChange={e => setSelectLandmark(e.target.value)} defaultValue={states[selectedState].city[selectedCity].landmarks[0].name}>
+				<select id="landmark" onChange={(e) => handleLandMark(e.target.value)} value={selectLandmark}>
 					{states[selectedState].city[selectedCity].landmarks.map((landmark, index) => (
 						<option key={index} value={index}>{landmark.name}</option>
 					))}
